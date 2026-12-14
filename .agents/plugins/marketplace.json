@@ -1,0 +1,22 @@
+{
+  "name": "cad-chatgpt-plugins",
+  "interface": {
+    "displayName": "CAD Plugins"
+  },
+  "plugins": [
+    {
+      "name": "cad-control",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dimitrovakulenko/cad-control-chatgpt-plugin.git",
+        "path": "./cad-control",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
