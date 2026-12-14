@@ -7,10 +7,8 @@
     {
       "name": "cad-control",
       "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/dimitrovakulenko/cad-control-chatgpt-plugin.git",
-        "path": "./cad-control",
-        "ref": "main"
+        "source": "local",
+        "path": "./plugins/cad-control"
       },
       "policy": {
         "installation": "AVAILABLE",
