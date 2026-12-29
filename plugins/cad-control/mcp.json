@@ -3,7 +3,8 @@
   "mcpServers": {
     "cad-control": {
       "type": "stdio",
-      "command": "npx",
+      "command": "./bin/cad-control-launcher",
+      "env": {"npm_config_fetch_retries": "1", "npm_config_fetch_retry_mintimeout": "1000"},
       "args": ["-y", "@dmytro-prototypes/cad-control-mcp-server"]
     }
   }
