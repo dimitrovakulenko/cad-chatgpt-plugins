@@ -1,0 +1,17 @@
+{
+  "name": "cad-drawing",
+  "version": "0.2.16",
+  "description": "Open, inspect, edit and render local DWG and DXF drawings without AutoCAD.",
+  "author": {
+    "name": "Dmytro Vakulenko"
+  },
+  "requires_local_executor": true,
+  "interface": {
+    "displayName": "Drawing MCP Server",
+    "shortDescription": "Work with local DWG and DXF files",
+    "category": "Productivity",
+    "logo": "./assets/drawing-logo.png",
+    "composerIcon": "./assets/drawing-logo.png"
+  },
+  "mcpServers": "./.mcp.json"
+}

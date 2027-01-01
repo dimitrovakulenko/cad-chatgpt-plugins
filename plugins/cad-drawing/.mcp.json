@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "cad-drawing": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@dmytro-prototypes/cad-drawing-mcp-server@0.2.16",
+        "--allowed-root",
+        "."
+      ],
+      "startup_timeout_sec": 180
+    }
+  }
+}
