@@ -14,6 +14,7 @@ work.mkdir()
 (home / ".codex").mkdir()
 env = dict(os.environ, HOME=str(home), CODEX_HOME=str(home / ".codex"), RUST_LOG="codex_rmcp_client::stdio_server_launcher=info")
 if windows:
+    env["USERPROFILE"] = str(home)
     env["PATH"] = str(Path(shutil.which("git")).parent) + ";" + os.environ["SYSTEMROOT"] + r"\System32"
 else:
     tools = home / "bin"

@@ -6,7 +6,7 @@
       "args": [
         "--git-dir=/dev/null",
         "-c",
-        "alias.cad-drawing=!exec /bin/sh \"${CODEX_HOME:-$HOME/.codex}/plugins/cache/cad-chatgpt-plugins/cad-drawing/0.2.17/bin/launch.sh\"",
+        "alias.cad-drawing=!exec /bin/sh \"${CODEX_HOME:-$HOME/.codex}/plugins/cache/cad-chatgpt-plugins/cad-drawing/0.2.18/bin/launch.sh\"",
         "cad-drawing",
         "@dmytro-prototypes/cad-drawing-mcp-server@0.2.16"
       ],

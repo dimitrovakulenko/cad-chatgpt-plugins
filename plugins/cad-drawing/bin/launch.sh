@@ -9,6 +9,7 @@ workspace=$PWD
 cd "${0%/*}"
 version=v24.24.0
 archive=tar.gz
+tar=tar
 node=bin/node
 npx=lib/node_modules/npm/bin/npx-cli.js
 case "$(uname -s)" in
@@ -30,6 +31,8 @@ case "$(uname -s)" in
     MINGW*|MSYS*)
         workspace=$(cygpath -m "$workspace")
         archive=zip
+        # Git ships GNU tar, which cannot extract the Windows ZIP.
+        tar="${SYSTEMROOT:-$WINDIR}/System32/tar.exe"
         node=node.exe
         npx=node_modules/npm/bin/npx-cli.js
         case "${PROCESSOR_ARCHITEW6432:-${PROCESSOR_ARCHITECTURE:-}}" in
@@ -51,7 +54,7 @@ if [ ! -x "$runtime/$node" ] || [ ! -f "$runtime/$npx" ]; then
     mkdir -p "$cache"
     stage=$(mktemp -d "$cache/.install.XXXXXXXX")
     trap 'rm -rf "$stage"' EXIT
-    echo "Drawing: installing private Node.js $version from nodejs.org" >&2
+    echo "Drawing: installing private Node.js $version ($platform) from nodejs.org" >&2
     (
         cd "$stage"
         curl -fsS --max-time 120 "https://nodejs.org/dist/$version/$name.$archive" -o "node.$archive"
@@ -60,7 +63,7 @@ if [ ! -x "$runtime/$node" ] || [ ! -f "$runtime/$npx" ]; then
         else
             printf '%s  node.%s\n' "$sha" "$archive" | sha256sum -c - >&2
         fi
-        tar -xf "node.$archive"
+        "$tar" -xf "node.$archive"
         mv "$name" "$cache/" || [ -f "$runtime/$npx" ]
     )
     rm -rf "$stage"
