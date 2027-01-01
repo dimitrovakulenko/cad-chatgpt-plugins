@@ -1,6 +1,6 @@
 {
   "name": "cad-drawing",
-  "version": "0.2.18",
+  "version": "0.2.19",
   "description": "Open, inspect, edit and render local DWG and DXF drawings without AutoCAD.",
   "author": {
     "name": "Dmytro Vakulenko"

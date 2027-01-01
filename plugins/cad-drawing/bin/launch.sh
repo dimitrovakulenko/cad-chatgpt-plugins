@@ -8,6 +8,7 @@ if [ -n "${WINDIR:-}" ]; then PATH="$PATH:/usr/bin:/bin"; fi
 workspace=$PWD
 cd "${0%/*}"
 version=v24.24.0
+cache="$HOME/.cache/cad-drawing"
 archive=tar.gz
 tar=tar
 node=bin/node
@@ -30,13 +31,16 @@ case "$(uname -s)" in
         ;;
     MINGW*|MSYS*)
         workspace=$(cygpath -m "$workspace")
+        cache="$(cygpath -u "${CODEX_HOME:-$HOME/.codex}")/cache/cad-drawing"
         archive=zip
         # Git ships GNU tar, which cannot extract the Windows ZIP.
         tar="${SYSTEMROOT:-$WINDIR}/System32/tar.exe"
         node=node.exe
         npx=node_modules/npm/bin/npx-cli.js
-        case "${PROCESSOR_ARCHITEW6432:-${PROCESSOR_ARCHITECTURE:-}}" in
-            ARM64) platform=win-arm64; sha=e182bd1026a6811c5ef22d8380dcc0bbb78006f752ee911f830f9b418e0da22f ;;
+        # An emulated Git process reports AMD64 on ARM64 Windows.
+        arch=$(MSYS2_ARG_CONV_EXCL='*' reg.exe query 'HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Environment' /v PROCESSOR_ARCHITECTURE 2>/dev/null || true)
+        case "${arch:-${PROCESSOR_ARCHITECTURE:-}}" in
+            *ARM64*) platform=win-arm64; sha=e182bd1026a6811c5ef22d8380dcc0bbb78006f752ee911f830f9b418e0da22f ;;
             *) platform=win-x64; sha=97cde0e6f2bfc44422cdb37ea507ca06f257b8bd70852ee532d44684e46561fc ;;
         esac
         ;;
@@ -44,7 +48,6 @@ case "$(uname -s)" in
 esac
 
 name=node-$version-$platform
-cache="$HOME/.cache/cad-drawing"
 runtime="$cache/$name"
 if [ ! -x "$runtime/$node" ] || [ ! -f "$runtime/$npx" ]; then
     if command -v npx >/dev/null &&

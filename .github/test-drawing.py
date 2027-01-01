@@ -49,7 +49,11 @@ def launch():
         assert Path(result["structuredContent"]["roots"][0]["path"]).samefile(work)
 
 launch()
-node = next((home / ".cache/cad-drawing").glob("node-*/node.exe" if windows else "node-*/bin/node"))
+cache = home / (".codex/cache/cad-drawing" if windows else ".cache/cad-drawing")
+node = next(cache.glob("node-*/node.exe" if windows else "node-*/bin/node"))
+print(node)
+if windows:
+    assert node.parent.name.endswith("win-" + os.environ["RUNNER_ARCH"].lower())
 stamp = node.stat().st_ctime_ns
 launch()
 assert node.stat().st_ctime_ns == stamp

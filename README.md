@@ -10,7 +10,8 @@ Both plugins use npm to start their servers. Control also installs the AutoCAD p
 If Node.js 18+ and npx are unavailable, each plugin downloads a private Node.js
 runtime from nodejs.org, verifies its SHA-256 checksum and reuses it on later
 launches. Drawing uses Git’s shell to keep the session folder accessible and
-stores Node.js under `~/.cache/cad-drawing`. Keep Git on PATH (Git for Windows
+stores Node.js under `~/.cache/cad-drawing` on macOS and Linux, or
+`%CODEX_HOME%\cache\cad-drawing` on Windows. Keep Git on PATH (Git for Windows
 on Windows). Linux also needs curl, tar, gzip and sha256sum.
 Reconnect if the first download times out.
 

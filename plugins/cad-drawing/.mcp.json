@@ -6,15 +6,14 @@
       "args": [
         "--git-dir=/dev/null",
         "-c",
-        "alias.cad-drawing=!exec /bin/sh \"${CODEX_HOME:-$HOME/.codex}/plugins/cache/cad-chatgpt-plugins/cad-drawing/0.2.18/bin/launch.sh\"",
+        "alias.cad-drawing=!exec /bin/sh \"${CODEX_HOME:-$HOME/.codex}/plugins/cache/cad-chatgpt-plugins/cad-drawing/0.2.19/bin/launch.sh\"",
         "cad-drawing",
         "@dmytro-prototypes/cad-drawing-mcp-server@0.2.16"
       ],
       "startup_timeout_sec": 180,
       "env_vars": [
         "CODEX_HOME",
-        "PROCESSOR_ARCHITECTURE",
-        "PROCESSOR_ARCHITEW6432"
+        "PROCESSOR_ARCHITECTURE"
       ]
     }
   }
