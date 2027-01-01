@@ -1,15 +1,18 @@
 # CAD Plugins for ChatGPT and Codex
 
-[Drawing MCP Server](https://dmytro-prototypes.net/products/drawing-mcp-server) opens, edits and renders local DWG and DXF files without AutoCAD. It requires Node.js 18+ with `npx` on PATH. Start a session in the folder containing your drawings. Use `cad.list_roots` to check the folder and `cad.save_as` to save a new DWG.
+[Drawing MCP Server](https://dmytro-prototypes.net/products/drawing-mcp-server) opens, edits and renders local DWG and DXF files without AutoCAD. It supports Apple Silicon macOS and x64 or ARM64 Windows and Linux. Start a session in the folder containing your drawings. Use `cad.list_roots` to check the folder and `cad.save_as` to save a new DWG.
 
 [Control for AutoCAD](https://github.com/dimitrovakulenko/cad-control-chatgpt-plugin) connects ChatGPT desktop and Codex to a live AutoCAD session on your machine.
 
 ## Install
 
-On first launch, Control downloads the server and AutoCAD plugin from npm.
-If a suitable Node.js and npx are unavailable, it first downloads a private
-Node.js runtime from nodejs.org and verifies its SHA-256 checksum. No system
-installation is required. Reconnect if the first download times out.
+Both plugins use npm to start their servers. Control also installs the AutoCAD plugin.
+If Node.js 18+ and npx are unavailable, each plugin downloads a private Node.js
+runtime from nodejs.org, verifies its SHA-256 checksum and reuses it on later
+launches. Drawing uses Git’s shell to keep the session folder accessible and
+stores Node.js under `~/.cache/cad-drawing`. Keep Git on PATH (Git for Windows
+on Windows). Linux also needs curl, tar, gzip and sha256sum.
+Reconnect if the first download times out.
 
 Add the marketplace with the Codex CLI.
 

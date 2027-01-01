@@ -1,0 +1,20 @@
+name: Test Drawing without Node on PATH
+on:
+  push:
+    paths: ['plugins/cad-drawing/**', '.github/workflows/drawing.yml', '.github/test-drawing.py']
+permissions:
+  contents: read
+jobs:
+  launch:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-11-arm, ubuntu-24.04, ubuntu-24.04-arm, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: npm install --prefix client --ignore-scripts @openai/codex@0.174.0
+      - run: python -u .github/test-drawing.py
